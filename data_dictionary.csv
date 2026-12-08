@@ -1,0 +1,44 @@
+column,data_type,description,non_null_pct_full_file
+id,string,"Row identifier of this copy, made by Noctivel. It is not the source's listing number, cannot be turned back into a web address and differs from the identifier of the same row in any other copy or in the full dataset.",100
+operation_type,string,Operation as the portal states it in the listing's address: Venta (sale) or Renta (rent).,100
+property_type,string,"Property type in a short common vocabulary (Casa, Casa en condominio, Departamento, Terreno, Local comercial, Oficina, Bodega / Nave industrial, Edificio, Rancho / Finca, Otro).",100
+property_type_source,string,"Property type label as the portal publishes it (for example 'Terreno Habitacional', 'Local', 'Nave industrial', 'Cuarto').",100
+price_amount,float,"Asking price (not a closing price) in price_currency. Empty when the source has none, or when its figure had 10 or more digits (see flag_price_removed).",99.84
+price_currency,string,Currency as the portal states it (almost always MXN or USD). Prices are not converted. See flag_currency_uncertain.,99.84
+price_source,string,"Where the price comes from: 'summary_line' (the portal's one-line summary of the listing) or 'page' (a value read elsewhere in the listing page, used when the summary line has no price).",99.84
+location_state,string,"State (one of the 32 federal entities), taken from the state segment of the listing's address on the portal, which tells Baja California Sur from Baja California. Never derived from the coordinates.",100
+location_state_code,string,"INEGI's two-digit state code ('01' to '32'), which Noctivel assigns to location_state, taken from the state segment of the listing's address on the portal. Text with leading zero. Not computed from the coordinates.",100
+location_municipality,string,"Municipality (or Mexico City borough), official name. The portal gives no municipality: see location_municipality_method.",4.25
+location_municipality_code,string,Five-digit INEGI code: state code + municipality code.,4.25
+location_municipality_method,string,"'colonia_name_centro': assigned only where the colonia the portal gives is named '<place> Centro' and <place> is one municipality of that state (official name, its short or long form, or a locality in the alias table of the README of the full dataset). Not checked against coordinates.",4.25
+location_neighborhood,string,"Colonia / neighborhood named in the title the portal composes for the listing, as kept in the listing's stored record; not normalized. Empty where the stored record does not keep it.",91.97
+location_postal_code,string,"Five-digit postal code, read from the listing's own text: the digits after 'C.P.' in the title the portal composes.",99.83
+latitude,float,Latitude of the point in the listing's own record on the portal. Empty when the record has none (flag_no_coordinates): no point is inferred or completed. Not verified.,92.07
+longitude,float,Longitude of the point in the listing's own record on the portal. Empty when the record has none (flag_no_coordinates): no point is inferred or completed. Not verified.,92.07
+bedrooms,integer,"Bedrooms as read from the listing page (structured data or, failing that, its text); present in a minority of rows. Not filled from the portal's summary line, which did not agree with that reading often enough (see the README of the full dataset). Where both exist and differ, the summary line's value is delivered (see bedrooms_method). 0 or blank is delivered empty.",15.12
+bedrooms_method,string,"Where bedrooms comes from: 'field' (read from the listing page) or 'summary_line' (the portal's one-line summary, only where it differs from the page reading).",15.12
+bathrooms,float,"Bathrooms as read from the listing page (structured data or, failing that, its text). Where that reading is empty or differs, the value of the portal's summary line is delivered (see bathrooms_method and the README of the full dataset). 0 or blank is delivered empty.",69.89
+bathrooms_method,string,"Where bathrooms comes from: 'field' (read from the listing page) or 'summary_line' (the portal's one-line summary, where the page reading is empty or differs).",69.89
+parking_spaces,integer,Parking spaces as found in the listing page's text; the summary line does not state them. 0 or blank is delivered empty (none or not stated).,64.42
+area_built_m2,float,"Built area in square metres, from the portal's summary line, for every type except land. Empty when the row has no summary line or no area in it, or when the figure had 10 or more digits (flag_area_anomaly = 1).",74.62
+area_land_m2,float,"Land area in square metres, from the page's lot-size field. Not filled from the summary line, which did not agree with that field often enough (see the README of the full dataset).",63.05
+age_years,integer,"Age of the property in years in 2026, as computed from the construction year the page gives. 0 or blank is delivered empty.",28.71
+first_collected_at,datetime,Earliest time on record for the listing in Noctivel's collection (local time of the collecting computer).,100
+collected_at,datetime,When the values of the row were last collected (local time of the collecting computer). It is not a publication date: the portal gives none.,100
+flag_no_price,integer,"1 when there is no price, including the figures removed (flag_price_removed).",100
+flag_price_low,integer,"1 when the price is implausibly low for a total price (sale under MXN 50,000 or USD 2,500; rent under MXN 500 or USD 25): often a price per m² or a placeholder.",100
+flag_price_high,integer,"1 when the price is implausibly high (sale over USD 50 million; rent over MXN 5 million or USD 250,000). A sale in MXN is not flagged here: a figure of 1,000 million or more has 10 digits and is removed instead (see flag_price_removed).",100
+flag_currency_uncertain,integer,"1 when the currency is not confirmed: the price was read from the page text and the summary line gives none, the two disagree on the currency, or the label is blank or unrecognised (currency then empty).",100
+flag_price_sources_disagree,integer,1 when the price of the summary line differs from the price read elsewhere in the page; the summary line's price is delivered.,100
+flag_price_removed,integer,"1 when the source's price field held a value of 10 or more digits. It was removed (price_amount, price_currency and price_source are empty) because it is not a credible price and may be a phone number. Rows in the full file: 791.",100
+flag_area_anomaly,integer,"1 when an area is negative, under 5 m², or huge (built over 100,000 m², land over 10 million m²). Also 1 when an area figure of 10 or more digits was removed: not a credible area, it may be a phone number. Area figures removed in the full file: 3.",100
+flag_rooms_anomaly,integer,"1 when bedrooms or bathrooms are negative, or over 50 on anything but a building; or when parking spaces are negative, or over 50 on a house or apartment (or when a value of 10 or more digits was removed).",100
+flag_rooms_sources_disagree,integer,1 when bedrooms or bathrooms differ between the summary line and the page's fields.,100
+flag_rooms_on_non_residential,integer,"1 when a land, office, shop, warehouse or building listing carries bedrooms.",100
+flag_no_coordinates,integer,1 when the listing's record has no point (latitude and longitude empty).,100
+flag_coords_outside_mexico,integer,1 when the coordinates fall outside Mexico's bounding box.,100
+flag_coords_repeated,integer,1 when 10 or more rows of the full file share exactly the same coordinates (a development or a default map point).,100
+flag_postal_code_state_mismatch,integer,1 when the first two digits of the postal code do not belong to location_state (general numbering of Mexican postal codes).,100
+flag_not_a_listing,integer,"1 when the page saved is one of the portal's search-results pages, not a single listing: its values do not describe one property.",100
+flag_repeated_content,integer,"1 when an earlier row has the same operation, type, price, areas and description. It was computed with the description, which this edition does not include. No row is deleted.",100
+flag_empty_record,integer,"1 when the row has no summary line, price, areas, colonia or coordinates.",100

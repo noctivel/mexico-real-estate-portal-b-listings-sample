@@ -1,0 +1,65 @@
+state_code,state,operation_type,listings
+01,Aguascalientes,Venta,11464
+01,Aguascalientes,Renta,2575
+02,Baja California,Venta,27195
+02,Baja California,Renta,10732
+03,Baja California Sur,Venta,8854
+03,Baja California Sur,Renta,1722
+04,Campeche,Venta,3740
+04,Campeche,Renta,3077
+05,Coahuila,Venta,19314
+05,Coahuila,Renta,8200
+06,Colima,Venta,6451
+06,Colima,Renta,560
+07,Chiapas,Venta,10238
+07,Chiapas,Renta,2156
+08,Chihuahua,Venta,14625
+08,Chihuahua,Renta,5175
+09,Ciudad de México,Venta,146653
+09,Ciudad de México,Renta,45219
+10,Durango,Venta,7020
+10,Durango,Renta,1379
+11,Guanajuato,Venta,22634
+11,Guanajuato,Renta,5995
+12,Guerrero,Venta,9243
+12,Guerrero,Renta,1987
+13,Hidalgo,Venta,10952
+13,Hidalgo,Renta,1620
+14,Jalisco,Venta,67981
+14,Jalisco,Renta,15556
+15,Estado de México,Venta,95257
+15,Estado de México,Renta,23468
+16,Michoacán,Venta,11382
+16,Michoacán,Renta,1417
+17,Morelos,Venta,33792
+17,Morelos,Renta,4144
+18,Nayarit,Venta,5550
+18,Nayarit,Renta,868
+19,Nuevo León,Venta,61370
+19,Nuevo León,Renta,30052
+20,Oaxaca,Venta,4675
+20,Oaxaca,Renta,1032
+21,Puebla,Venta,29559
+21,Puebla,Renta,7624
+22,Querétaro,Venta,70688
+22,Querétaro,Renta,21256
+23,Quintana Roo,Venta,61862
+23,Quintana Roo,Renta,10218
+24,San Luis Potosí,Venta,10794
+24,San Luis Potosí,Renta,3251
+25,Sinaloa,Venta,13899
+25,Sinaloa,Renta,4658
+26,Sonora,Venta,7610
+26,Sonora,Renta,3001
+27,Tabasco,Venta,4076
+27,Tabasco,Renta,2113
+28,Tamaulipas,Venta,12335
+28,Tamaulipas,Renta,3658
+29,Tlaxcala,Venta,2557
+29,Tlaxcala,Renta,389
+30,Veracruz,Venta,31734
+30,Veracruz,Renta,6146
+31,Yucatán,Venta,128586
+31,Yucatán,Renta,18900
+32,Zacatecas,Venta,957
+32,Zacatecas,Renta,119
